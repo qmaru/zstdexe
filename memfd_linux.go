@@ -9,8 +9,15 @@ import (
 )
 
 // runPayload decompresses the embedded executable into an anonymous memory file
-// and replaces this process with it, so nothing is written to disk.
+// and replaces this process with it, so nothing is written to disk. The payload
+// has no filesystem path, so programs that re-run /proc/self/exe will fail; set
+// ZSTDEXE_MEMFD=0 to use the cache directory instead.
 func runPayload(self string, offset, size int64) {
+	if os.Getenv("ZSTDEXE_MEMFD") == "0" {
+		runCached(self, offset, size)
+		return
+	}
+
 	f, err := os.Open(self)
 	if err != nil {
 		fatal("cannot open %s: %v", self, err)

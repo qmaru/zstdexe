@@ -1,5 +1,3 @@
-//go:build !linux
-
 package main
 
 import (
@@ -10,9 +8,9 @@ import (
 	"path/filepath"
 )
 
-// runPayload extracts the embedded executable into a cache directory (once per
+// runCached extracts the embedded executable into a cache directory (once per
 // build), then runs it with the same arguments and standard streams.
-func runPayload(self string, offset, size int64) {
+func runCached(self string, offset, size int64) {
 	f, err := os.Open(self)
 	if err != nil {
 		fatal("cannot open %s: %v", self, err)

@@ -17,4 +17,4 @@ zstdexe app       # pack in place
 zstdexe -d app    # restore in place
 ```
 
-Linux runs the packed program from memory; other systems cache it in the temp directory. Packing and restoring show a progress bar on a terminal.
+On Linux, packed programs run from memory (memfd) by default. That mode has no filesystem path for the program, so anything that re-runs `/proc/self/exe` (for example, to spawn a background child process) fails with `ENOENT`. Set `ZSTDEXE_MEMFD=0` to run from a cache in the temp directory instead. Other systems always use the cache. Packing and restoring show a progress bar on a terminal.
