@@ -23,7 +23,7 @@ func runPayload(self string, offset, size int64) {
 	}
 
 	w := os.NewFile(uintptr(fd), "zstdexe")
-	if err := copyPayload(w, f, offset, size, "extracting"); err != nil {
+	if err := copyPayload(w, f, offset, size, ""); err != nil {
 		w.Close()
 		fatal("extraction failed: %v", err)
 	}

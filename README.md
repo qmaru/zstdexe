@@ -17,4 +17,4 @@ zstdexe app       # pack in place
 zstdexe -d app    # restore in place
 ```
 
-Linux runs the packed program from memory; other systems cache it in the temp directory.
+Linux runs the packed program from memory; other systems cache it in the temp directory. Packing and restoring show a progress bar on a terminal.

@@ -69,6 +69,7 @@ func readFooter(path string) (offset, size int64, ok bool) {
 }
 
 // copyPayload decompresses the zstd payload at [offset, offset+size) of src into out.
+// An empty label disables the progress bar.
 func copyPayload(out io.Writer, src *os.File, offset, size int64, label string) error {
 	zr, err := zstd.NewReader(withProgress(io.NewSectionReader(src, offset, size), label, size))
 	if err != nil {
@@ -214,6 +215,9 @@ func writeFileAtomic(path string, write func(out *os.File) error) error {
 // withProgress wraps r with a progress bar on stderr. The bar is only drawn when
 // stderr is a terminal, so piped output stays clean.
 func withProgress(r io.Reader, label string, total int64) io.Reader {
+	if label == "" {
+		return r
+	}
 	fi, err := os.Stderr.Stat()
 	if err != nil || fi.Mode()&os.ModeCharDevice == 0 {
 		return r

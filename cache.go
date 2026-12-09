@@ -62,7 +62,7 @@ func extract(f *os.File, offset, size int64, origDir, cacheDir, binPath string) 
 	linkSiblings(origDir, cacheDir, filepath.Base(binPath))
 
 	return writeFileAtomic(binPath, func(out *os.File) error {
-		return copyPayload(out, f, offset, size, "extracting")
+		return copyPayload(out, f, offset, size, "")
 	})
 }
 
